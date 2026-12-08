@@ -11,7 +11,7 @@ description: "Add Mapit to a Laravel project."
 ## Install
 
 ```bash
-composer require --dev abdullahdheir/mapit
+composer require --dev mapithq/laravel
 ```
 
 :::caution[Not published yet]
@@ -22,15 +22,15 @@ only works after Composer knows where to find it.
 With access to the repository:
 
 ```bash
-composer config repositories.mapit vcs https://github.com/abdullahdheir/mapit
-composer require --dev abdullahdheir/mapit:dev-main
+composer config repositories.mapit vcs https://github.com/mapithq/laravel
+composer require --dev mapithq/laravel:dev-main
 ```
 
 From a local clone:
 
 ```bash
 composer config repositories.mapit path ../mapit
-composer require --dev abdullahdheir/mapit:@dev
+composer require --dev mapithq/laravel:@dev
 ```
 
 The service provider is auto-discovered. There is nothing to publish or configure.

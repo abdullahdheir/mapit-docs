@@ -11,7 +11,7 @@ description: "إضافة Mapit إلى مشروع Laravel."
 ## التثبيت
 
 ```bash
-composer require --dev abdullahdheir/mapit
+composer require --dev mapithq/laravel
 ```
 
 :::caution[لم تُنشر بعد]
@@ -21,15 +21,15 @@ composer require --dev abdullahdheir/mapit
 إن كانت لديك صلاحية على المستودع:
 
 ```bash
-composer config repositories.mapit vcs https://github.com/abdullahdheir/mapit
-composer require --dev abdullahdheir/mapit:dev-main
+composer config repositories.mapit vcs https://github.com/mapithq/laravel
+composer require --dev mapithq/laravel:dev-main
 ```
 
 من نسخة محلية:
 
 ```bash
 composer config repositories.mapit path ../mapit
-composer require --dev abdullahdheir/mapit:@dev
+composer require --dev mapithq/laravel:@dev
 ```
 
 يُكتشف الـ service provider تلقائياً، ولا يوجد ما تنشره أو تضبطه.

@@ -46,7 +46,7 @@ export default defineConfig({
 					},
 				},
 			},
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/abdullahdheir/mapit' }],
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/mapithq/laravel' }],
 			sidebar: [
 				group('Getting started', 'البداية', 'getting-started', ['installation', 'first-scan', 'reading-the-map', 'editor-links']),
 				group('Guides', 'أدلة عملية', 'guides', ['ai-built-project', 'returning-after-months', 'broken-links', 'view-as-role', 'onboarding']),
