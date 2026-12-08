@@ -1,40 +1,40 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Mapit
+description: A living map of your Laravel app, from the button to the database.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  title: See what every button in your Laravel app really does
+  tagline: One command maps UI → route → controller → service → model → table, with the file and line behind every link.
   actions:
-    - text: Example Guide
-      link: /guides/example/
-      icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: Try the live demo
+      link: /demo/index.html
       icon: external
+    - text: Get started
+      link: /getting-started/installation/
+      icon: right-arrow
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+<img src="/trace.gif" alt="Tracing the Confirm order button down to the orders table" width="1100" height="688" />
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+```bash
+composer require --dev abdullahdheir/mapit
+php artisan mapit:scan --open
+```
+
+Mapit is not on Packagist yet. See [Installation](/getting-started/installation/) first.
+
+## Four broken links on the first run
+
+On its first run against a real Laravel app, Mapit listed four references to routes
+that do not exist: three `route()` names and one hard-coded `/login` path. Each came
+with the file and line to fix. [How to find yours](/guides/broken-links/).
+
+<CardGrid>
+  <Card title="Evidence first">Every link says which file and line it came from.</Card>
+  <Card title="Zero config">No config file, no annotations, no changes to your code.</Card>
+  <Card title="Stays local">The result is a file on your disk. Nothing is uploaded.</Card>
+  <Card title="Honest">Each link is marked <code>certain</code> or <code>inferred</code>.</Card>
 </CardGrid>

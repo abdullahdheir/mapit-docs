@@ -1,0 +1,40 @@
+---
+title: Mapit
+description: خريطة حيّة لتطبيق Laravel، من الزر حتى قاعدة البيانات.
+template: splash
+hero:
+  title: اعرف ماذا يفعل كل زر في تطبيق Laravel فعلاً
+  tagline: أمر واحد يرسم الطريق من الواجهة إلى الـ route والـ controller والـ service والـ model والجدول، مع الملف والسطر لكل رابط.
+  actions:
+    - text: جرّب الـ Live Demo
+      link: /demo/index.html?dir=rtl
+      icon: external
+    - text: ابدأ الآن
+      link: /ar/getting-started/installation/
+      icon: left-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<img src="/trace.gif" alt="تتبّع زر Confirm order حتى جدول orders" width="1100" height="688" />
+
+```bash
+composer require --dev abdullahdheir/mapit
+php artisan mapit:scan --open
+```
+
+الأداة ليست على Packagist بعد، فاقرأ [التثبيت](/ar/getting-started/installation/) أولاً.
+
+## أربعة روابط مكسورة من أول تشغيل
+
+في أول تشغيل على تطبيق Laravel حقيقي، أظهر Mapit أربع إشارات إلى routes غير موجودة:
+ثلاثة أسماء `route()` ومسار `/login` مكتوب يدوياً، وكل واحدة مع الملف والسطر.
+[كيف تجد روابطك المكسورة](/ar/guides/broken-links/).
+
+<CardGrid>
+  <Card title="الدليل أولاً">كل رابط يذكر الملف والسطر الذي جاء منه.</Card>
+  <Card title="بدون إعدادات">لا ملف إعدادات ولا تعليقات خاصة ولا تعديل على كودك.</Card>
+  <Card title="يبقى على جهازك">النتيجة ملف على قرصك، ولا يُرفع شيء.</Card>
+  <Card title="صريح">كل رابط موسوم بأنه <code>certain</code> أو <code>inferred</code>.</Card>
+</CardGrid>

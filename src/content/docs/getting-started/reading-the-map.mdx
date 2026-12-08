@@ -1,0 +1,44 @@
+---
+title: "Reading the map"
+description: "Tree, graph, trace and detail panel."
+---
+
+import viewer from '../../../assets/viewer.png';
+import trace from '../../../assets/trace.png';
+import { Image } from 'astro:assets';
+
+<Image src={viewer} alt="The viewer with a page expanded in the tree" />
+
+[Open the live demo](/demo/index.html) to follow along.
+
+## Tree
+
+On the left. It starts at pages and goes down: element → route → controller action →
+services → models → tables. Routes that no page leads to are grouped separately.
+The number beside a row counts what is reachable below it.
+
+## Graph
+
+In the middle: the neighborhood of the selected node, depth 1 to 4. Colors are node
+types and dashed edges are `inferred`. Middleware shows as `[auth]`-style tags unless
+you select a middleware. A node with more than 40 direct neighbors is shown as a
+searchable list, with **Draw anyway**.
+
+## Trace
+
+Select a page, element, route or action and press **Trace** to get the chain as steps.
+
+<Image src={trace} alt="A traced chain from Confirm order to the orders table" />
+
+Trace follows method by method: reaching `OrderService::create` does not pull in what
+other methods of that class do. Redirect targets and rendered views are listed but not followed.
+
+## Detail panel
+
+On the right: type, `file:line`, evidence snippets, validation rules, columns,
+middleware, and incoming and outgoing links.
+
+## Search and filters
+
+Search matches labels, route names, URIs and class names. The chips hide node types.
+**Certain only** removes every inferred link.
