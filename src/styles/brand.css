@@ -1,0 +1,193 @@
+/*
+ * Maps Starlight onto the Mapit tokens (brand/tokens.css). Starlight sets
+ * data-theme on <html>, so the tokens switch between Paper and Night on their own.
+ * Starlight's styles are layered; these are not, so they win without !important.
+ */
+:root,
+:root[data-theme='light'],
+::backdrop {
+  --sl-color-black: var(--paper);
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--ink-muted);
+  --sl-color-gray-4: var(--line-strong);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--paper-raised);
+  --sl-color-gray-7: var(--paper-sunken);
+
+  --sl-color-accent-low: var(--paper-sunken);
+  --sl-color-accent: var(--ink);
+  --sl-color-accent-high: var(--ink);
+
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--ink);
+  --sl-color-text-invert: var(--on-ink);
+  --sl-color-bg: var(--paper);
+  --sl-color-bg-nav: var(--paper-raised);
+  --sl-color-bg-sidebar: var(--paper-raised);
+  --sl-color-bg-inline-code: var(--paper-sunken);
+  --sl-color-bg-accent: var(--ink);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: var(--line);
+
+  /* Flat by default; shadow-pop is for popovers and the search dialog. */
+  --sl-shadow-sm: none;
+  --sl-shadow-md: var(--shadow-pop);
+  --sl-shadow-lg: var(--shadow-pop);
+
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+
+  /* Type scale: title 32, heading 22, body 15/24, small 13, code 13. */
+  --sl-text-body: 0.9375rem;
+  --sl-text-body-sm: 0.8125rem;
+  --sl-text-code: 0.8125rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.125rem;
+  --sl-text-h4: 0.9375rem;
+  --sl-text-h5: 0.9375rem;
+  --sl-line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, strong, b, th, .site-title {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* trace, 1 of 3: the current sidebar item. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background-color: var(--trace);
+  color: var(--on-trace);
+}
+
+.sidebar-content a {
+  border-radius: var(--radius-sm);
+}
+
+/* trace, 2 of 3: search highlights. */
+#starlight__search mark {
+  background-color: var(--trace);
+  color: var(--on-trace);
+  border-radius: var(--radius-sm);
+}
+
+/* trace, 3 of 3: the one accent in the hero. */
+.hero h1 .trace {
+  background-color: var(--trace);
+  color: var(--on-trace);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-2);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero {
+  grid-template-columns: 100%;
+  padding-block: var(--space-12) var(--space-8);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+.hero .tagline {
+  font-size: var(--sl-text-body);
+}
+
+.sl-link-button {
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+}
+
+.sl-link-button.minimal {
+  border: 1px solid var(--line-strong);
+}
+
+site-search > button,
+dialog[aria-label] {
+  border-radius: var(--radius-md);
+}
+
+/* Callouts: note = evidence, caution = inferred, danger = broken. */
+.starlight-aside {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--evidence);
+  --sl-color-asides-border: var(--evidence);
+  background-color: var(--evidence-soft);
+}
+
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--ink);
+  --sl-color-asides-border: var(--line-strong);
+  background-color: var(--paper-sunken);
+}
+
+.starlight-aside--caution {
+  --sl-color-asides-text-accent: var(--inferred);
+  --sl-color-asides-border: var(--inferred);
+  background-color: var(--inferred-soft);
+}
+
+.starlight-aside--danger {
+  --sl-color-asides-text-accent: var(--broken);
+  --sl-color-asides-border: var(--broken);
+  background-color: var(--broken-soft);
+}
+
+.card,
+.card:nth-child(n) {
+  --sl-card-border: var(--line);
+  --sl-card-bg: var(--paper-sunken);
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper-raised);
+  padding: var(--space-4);
+}
+
+.sl-markdown-content :not(pre) > code {
+  background-color: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.home-shot {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* Arabic: its own face, no letter-spacing, and code stays left to right. */
+:root[lang='ar'] {
+  --sl-font: var(--font-arabic);
+}
+
+:root[lang='ar'] * {
+  letter-spacing: normal;
+}
+
+:root[lang='ar'] .hero h1 {
+  line-height: 1.5;
+  max-width: 24ch;
+}
+
+:root[lang='ar'] .hero h1 .trace {
+  white-space: nowrap;
+}
+
+[dir='rtl'] :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

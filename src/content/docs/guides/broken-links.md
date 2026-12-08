@@ -1,5 +1,5 @@
 ---
-title: "Find broken links and dead routes"
+title: "Find broken links"
 description: "Use the unresolved list and a query on graph.json."
 ---
 
@@ -7,6 +7,10 @@ description: "Use the unresolved list and a query on graph.json."
 
 The **unresolved** badge at the top of the viewer lists references that match nothing:
 a `route()` name that does not exist, a path no route serves, or a missing view.
+
+:::danger[Broken]
+Unresolved: `route('tag.archive')` has no matching route. The viewer shows the file and line that name it.
+:::
 
 The same list, from the data (requires [jq](https://jqlang.org)):
 

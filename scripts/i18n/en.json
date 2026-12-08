@@ -1,0 +1,35 @@
+{
+  "source": "Generated from mapit `{ref}`: {files}. Do not edit this page.",
+  "cli": { "title": "CLI", "description": "The mapit:scan command and its options.", "option": "Option", "effect": "Effect", "value": "VALUE" },
+  "types": {
+    "title": "Node and edge types",
+    "description": "Every node type and every edge Mapit can draw.",
+    "nodes": "Node types",
+    "type": "Type",
+    "idPrefix": "Id prefix",
+    "classKeyed": "Id key is a class name",
+    "yes": "Yes",
+    "no": "No",
+    "edges": "Edge types",
+    "edge": "Edge",
+    "from": "From",
+    "to": "To",
+    "edgeNote": "The schema allows these pairs. A type in this list can exist before any extractor emits it."
+  },
+  "schema": {
+    "title": "Graph schema",
+    "description": "How graph.json identifies nodes and traces chains.",
+    "version": "Schema version: `{version}`.",
+    "ids": "Node ids",
+    "idsBody": "An id is `<type>:<key>`, for example `route:POST:/orders` or `model:App\\Models\\Order`. Treat ids as opaque: read `type` and `meta`.",
+    "confidence": "Confidence",
+    "confidenceBody": "Every node and edge is one of: {values}. See [Evidence first](/how-it-works/evidence/).",
+    "tracing": "Method-aware tracing",
+    "tracingBody": "`meta.from_method` says where a call starts and `meta.method` what it calls. After arriving through a method, follow only edges that start in it, plus edges with no `from_method`.",
+    "typesLink": "The full list is in [Node and edge types](/reference/node-and-edge-types/)."
+  },
+  "accuracy": { "title": "Accuracy", "description": "Measured against a hand-written ground truth.", "intro": ":::caution[Read this with the numbers]\nThey come from the `shop` test app: small, and written to exercise supported patterns. Expect lower recall on your project. [Known issues](/accuracy/known-issues/) shows where.\n:::" },
+  "issues": { "title": "Known issues", "description": "Gaps found on real apps.", "intro": "" },
+  "changelog": { "title": "Changelog", "description": "Notable changes to Mapit.", "intro": "" },
+  "options": {}
+}

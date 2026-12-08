@@ -1,30 +1,29 @@
 ---
 title: "Supported Laravel patterns"
-description: "Coverage matrix."
+description: "What a scan reads, and what it misses."
 ---
 
-✅ supported · ◐ partial · ❌ not yet
-
-| Area | Pattern | |
-|---|---|:-:|
-| Routes | Groups, resources, singletons, `view`, `redirect`, closures | ✅ |
-| Routes | Package routes (runtime mode; not analyzed inside) | ◐ |
-| Controllers | Injected services, invokable actions, up to 3 service levels | ✅ |
-| Controllers | Interface calls (shown, not followed) | ◐ |
-| Controllers | `auth()->user()->…` | ❌ |
-| Validation | FormRequest rules and `authorize()` | ✅ |
-| Validation | `$request->validate()`, `Validator::make()` | ❌ |
-| Eloquent | Reads, writes, relations | ✅ |
-| Eloquent | Relation queries such as `$user->posts()->create()` | ❌ |
-| Database | Migrations, foreign keys | ✅ |
-| Database | Table names from variables or config; `morphs()` links | ❌ |
-| Blade | Links, forms, buttons, `@include`, `@extends`, `<x-…>`, `@can`, `@auth` | ✅ |
-| Blade | Ternary `href` / `action` (as `inferred`) | ✅ |
-| Blade | JavaScript-submitted forms, `?query`-only links | ❌ |
-| Livewire | Actions listed, not linked to the component | ◐ |
-| Events | Dispatching events and jobs | ✅ |
-| Events | Listeners; work inside jobs | ❌ |
-| Authorization | Policies by registration or naming | ✅ |
-| Authorization | `Gate::define` | ❌ |
-| HTTP | Outgoing calls with a literal or configured host | ✅ |
-| Frontend | Vue, React, Inertia pages | ❌ |
+| Area | Pattern | Supported |
+|---|---|---|
+| Routes | Groups, resources, singletons, `view`, `redirect`, closures | Yes |
+| Routes | Package routes (runtime mode; not analyzed inside) | Partly |
+| Controllers | Injected services, invokable actions, up to 3 service levels | Yes |
+| Controllers | Interface calls (shown, not followed) | Partly |
+| Controllers | `auth()->user()->…` | No |
+| Validation | FormRequest rules and `authorize()` | Yes |
+| Validation | `$request->validate()`, `Validator::make()` | No |
+| Eloquent | Reads, writes, relations | Yes |
+| Eloquent | Relation queries such as `$user->posts()->create()` | No |
+| Database | Migrations, foreign keys | Yes |
+| Database | Table names from variables or config; `morphs()` links | No |
+| Blade | Links, forms, buttons, `@include`, `@extends`, `<x-…>`, `@can`, `@auth`, Spatie role directives | Yes |
+| Blade | Ternary `href` / `action` (as `inferred`) | Yes |
+| Blade | JavaScript-submitted forms, `?query`-only links | No |
+| Livewire | Actions listed, not linked to the component | Partly |
+| Background | Events, listeners, jobs, notifications, mailables, scheduled tasks | Yes |
+| Background | String or wildcard events, `Event::subscribe()` | No |
+| Background | Inside a scheduled command’s `handle()`; a mailable’s view | No |
+| Authorization | Policies by registration or naming | Yes |
+| Authorization | `Gate::define` | No |
+| HTTP | Outgoing calls with a literal or configured host | Yes |
+| Frontend | Vue, React, Inertia pages | No |

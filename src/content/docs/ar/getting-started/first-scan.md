@@ -16,6 +16,8 @@ php artisan mapit:scan --open
 
 يضع Mapit ملف `.gitignore` في المجلد. إن كنت قد عملت commit لملف فيه سابقاً فسيبقى متتبَّعاً.
 
+مع `--output=PATH` يبدأ المسار النسبي من جذر التطبيق، ويُكتب `index.html` بجانب ملف الرسم، لذا لا يمكن تسمية ملف الرسم `index.html`. ولا يضيف Mapit ملف `.gitignore` إلى مجلد مخصص. كل الخيارات في [مرجع CLI](/ar/reference/cli/).
+
 تحذيران يستحقان القراءة:
 
 - **قُرئت الـ routes في الوضع الثابت**: تعذّرت قراءة الـ router. انظر [Runtime والوضع الثابت](/ar/how-it-works/runtime-and-static/).

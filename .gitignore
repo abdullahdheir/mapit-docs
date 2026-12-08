@@ -19,3 +19,17 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# written by scripts/sync-mapit.mjs
+src/content/docs/reference/cli.md
+src/content/docs/ar/reference/cli.md
+src/content/docs/reference/node-and-edge-types.md
+src/content/docs/ar/reference/node-and-edge-types.md
+src/content/docs/reference/graph-schema.md
+src/content/docs/ar/reference/graph-schema.md
+src/content/docs/accuracy/numbers.md
+src/content/docs/ar/accuracy/numbers.md
+src/content/docs/accuracy/known-issues.md
+src/content/docs/ar/accuracy/known-issues.md
+src/content/docs/project/changelog.md
+src/content/docs/ar/project/changelog.md

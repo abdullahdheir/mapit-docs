@@ -1,0 +1,73 @@
+/* Mapit — generated from tokens.json. Do not edit by hand: change tokens.json and regenerate. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap');
+
+/* Paper (light) is the default theme */
+:root, [data-theme="light"] {
+  --paper: #F4F2EC;
+  --paper-raised: #FFFFFF;
+  --paper-sunken: #ECE9E0;
+  --line: #D6D2C6;
+  --line-strong: #8F8A7C;
+  --ink: #101C17;
+  --ink-muted: #56625B;
+  --on-ink: #F4F2EC;
+  --trace: #C6F02E;
+  --on-trace: #101C17;
+  --evidence: #0E6B5C;
+  --evidence-soft: #D7EDE8;
+  --inferred: #8F5400;
+  --inferred-soft: #F5E6CC;
+  --broken: #B3261E;
+  --broken-soft: #F6DAD6;
+  --focus: var(--ink);
+  --shadow-pop: 0 8px 24px rgba(16,28,23,0.12);
+}
+
+/* Night (dark) */
+[data-theme="dark"] {
+  --paper: #0E1512;
+  --paper-raised: #16201B;
+  --paper-sunken: #0A100D;
+  --line: #2A3530;
+  --line-strong: #66746C;
+  --ink: #EDF1EC;
+  --ink-muted: #9AA79F;
+  --on-ink: #0E1512;
+  --trace: #C6F02E;
+  --on-trace: #101C17;
+  --evidence: #4FC7B1;
+  --evidence-soft: #12332D;
+  --inferred: #E3A64B;
+  --inferred-soft: #3A2A12;
+  --broken: #FF7B6E;
+  --broken-soft: #3D1A17;
+  --focus: var(--trace);
+  --shadow-pop: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.text-display { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -1.5px; }
+.text-title { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.5px; }
+.text-heading { font-family: var(--font-sans); font-size: 22px; line-height: 30px; font-weight: 600; }
+.text-body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; }
+.text-body-strong { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 600; }
+.text-small { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.text-label { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
+.text-code { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.text-code-strong { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 600; }
