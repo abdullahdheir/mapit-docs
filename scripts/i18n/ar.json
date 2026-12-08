@@ -1,0 +1,41 @@
+{
+  "source": "مولَّدة من mapit: {files}. لا تعدّل هذه الصفحة.",
+  "english": "النص الأصلي بالإنجليزية.",
+  "cli": { "title": "أوامر CLI", "description": "الأمر mapit:scan وخياراته.", "option": "الخيار", "effect": "الأثر", "value": "VALUE" },
+  "types": {
+    "title": "أنواع العقد والروابط",
+    "description": "كل نوع عقدة وكل رابط يمكن أن يرسمه Mapit.",
+    "nodes": "أنواع العقد",
+    "type": "النوع",
+    "idPrefix": "بادئة المعرّف",
+    "classKeyed": "مفتاح المعرّف اسم صنف",
+    "yes": "نعم",
+    "no": "لا",
+    "edges": "أنواع الروابط",
+    "edge": "الرابط",
+    "from": "من",
+    "to": "إلى",
+    "edgeNote": "هذه الأزواج هي ما يسمح به المخطط. قد يوجد نوع في القائمة قبل أن يستخرجه أي مستخرِج."
+  },
+  "schema": {
+    "title": "مخطط الرسم",
+    "description": "كيف يعرّف graph.json العقد ويتتبّع السلاسل.",
+    "version": "إصدار المخطط: `{version}`.",
+    "ids": "معرّفات العقد",
+    "idsBody": "صيغة المعرّف `<type>:<key>`، مثل `route:POST:/orders` أو `model:App\\Models\\Order`. لا تحلل المعرّف، بل اقرأ `type` و`meta`.",
+    "confidence": "درجة الثقة",
+    "confidenceBody": "كل عقدة ورابط له إحدى القيمتين: {values}. انظر [الدليل أولاً](/ar/how-it-works/evidence/).",
+    "tracing": "التتبّع على مستوى الدالة",
+    "tracingBody": "`meta.from_method` تبيّن من أين يبدأ الاستدعاء و`meta.method` ما يستدعيه. بعد الوصول عبر دالة، اتبع فقط الروابط التي تبدأ منها، والروابط التي بلا `from_method`.",
+    "typesLink": "القائمة الكاملة في [أنواع العقد والروابط](/ar/reference/node-and-edge-types/)."
+  },
+  "accuracy": { "title": "الدقة", "description": "قياس مقابل مرجع مكتوب يدوياً.", "intro": ":::caution[اقرأ هذا مع الأرقام]\nمصدرها تطبيق الاختبار `shop`: صغير ومكتوب ليختبر الأنماط المدعومة. توقّع استدعاءً أقل (recall) على مشروعك، و[المشاكل المعروفة](/ar/accuracy/known-issues/) تبيّن أين.\n:::" },
+  "issues": { "title": "المشاكل المعروفة", "description": "فجوات ظهرت على تطبيقات حقيقية.", "intro": "كل بند يعني رابطاً مفقوداً أو أقل دقة." },
+  "changelog": { "title": "سجل التغييرات", "description": "أبرز التغييرات في Mapit.", "intro": "" },
+  "options": {
+    "Print the stats as JSON instead of tables": "يطبع الإحصاءات بصيغة JSON بدل الجداول",
+    "Where to write the graph (default: storage/mapit/graph.json); index.html goes next to it": "مكان كتابة الرسم (الافتراضي `storage/mapit/graph.json`)، ويُكتب `index.html` بجانبه",
+    "Open the viewer in the browser after scanning": "يفتح العارض في المتصفح بعد انتهاء الفحص",
+    "Statically analyze this Laravel app and build its living map": "يحلل تطبيق Laravel تحليلاً ثابتاً ويبني خريطته الحيّة"
+  }
+}

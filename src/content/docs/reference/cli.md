@@ -1,16 +1,23 @@
 ---
-title: "CLI commands and options"
-description: "mapit:scan."
+title: "CLI"
+description: "The mapit:scan command and its options."
+editUrl: false
 ---
 
+## mapit:scan
+
+Statically analyze this Laravel app and build its living map
+
 ```bash
-php artisan mapit:scan [--json] [--output=PATH] [--open]
+php artisan mapit:scan [--json] [--output=VALUE] [--open]
 ```
 
 | Option | Effect |
-|---|---|
-| `--json` | Print the statistics as JSON instead of tables |
-| `--output=PATH` | Where to write the graph. Relative paths start at the app root. `index.html` goes beside it, so the file cannot be named `index.html` |
-| `--open` | Open the viewer when the scan finishes |
+| --- | --- |
+| `--json` | Print the stats as JSON instead of tables |
+| `--output=VALUE` | Where to write the graph (default: storage/mapit/graph.json); index.html goes next to it |
+| `--open` | Open the viewer in the browser after scanning |
 
-With a custom `--output`, Mapit adds no `.gitignore`.
+---
+
+Generated from mapit: `src/Commands/ScanCommand.php`. Do not edit this page.

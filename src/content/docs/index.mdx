@@ -1,40 +1,41 @@
 ---
 title: Mapit
-description: A living map of your Laravel app, from the button to the database.
+description: Trace any button down to the database. A living map of your Laravel app.
 template: splash
 hero:
-  title: See what every button in your Laravel app really does
-  tagline: One command maps UI → route → controller → service → model → table, with the file and line behind every link.
+  title: Trace any button down to the <span class="trace">database</span>.
+  tagline: One command maps page → button → route → controller → service → model → table, with the file and line behind every link.
   actions:
-    - text: Try the live demo
-      link: /demo/index.html
-      icon: external
     - text: Get started
       link: /getting-started/installation/
       icon: right-arrow
+    - text: Open the live demo
+      link: /demo/index.html
+      icon: external
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
-
-<img src="/trace.gif" alt="Tracing the Confirm order button down to the orders table" width="1100" height="688" />
 
 ```bash
 composer require --dev abdullahdheir/mapit
 php artisan mapit:scan --open
 ```
 
-Mapit is not on Packagist yet. See [Installation](/getting-started/installation/) first.
+Mapit is not on Packagist yet. Read [Installation](/getting-started/installation/) first.
 
-## Four broken links on the first run
+{/* Screenshot slot for the Trace view: replace /trace.gif with the final capture. */}
+<img class="home-shot" src="/trace.gif" alt="Tracing the Confirm order button down to the orders table" width="1100" height="688" />
+
+## Found 4 broken links on first run
 
 On its first run against a real Laravel app, Mapit listed four references to routes
 that do not exist: three `route()` names and one hard-coded `/login` path. Each came
-with the file and line to fix. [How to find yours](/guides/broken-links/).
+with the file and line to fix. [Find yours](/guides/broken-links/).
 
 <CardGrid>
   <Card title="Evidence first">Every link says which file and line it came from.</Card>
   <Card title="Zero config">No config file, no annotations, no changes to your code.</Card>
   <Card title="Stays local">The result is a file on your disk. Nothing is uploaded.</Card>
-  <Card title="Honest">Each link is marked <code>certain</code> or <code>inferred</code>.</Card>
+  <Card title="Certain or inferred">Each link is marked <code>certain</code> or <code>inferred</code>.</Card>
 </CardGrid>

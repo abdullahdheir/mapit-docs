@@ -9,4 +9,4 @@ warnings for missing methods and unreadable table names.
 **Next minor (v0.2):** inline validation, polymorphic links, JavaScript-submitted
 forms, deeper package support, a shareable report without private details.
 
-**Later:** event listeners, a Livewire adapter, incremental caching of unchanged files.
+**Later:** string and wildcard events, `Gate::define`, a Livewire adapter, incremental caching of unchanged files.

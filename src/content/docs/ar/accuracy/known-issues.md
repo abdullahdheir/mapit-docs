@@ -1,29 +1,68 @@
 ---
 title: "المشاكل المعروفة"
 description: "فجوات ظهرت على تطبيقات حقيقية."
+editUrl: false
 ---
 
-كل واحدة تعني رابطاً مفقوداً أو أقل دقة.
+كل بند يعني رابطاً مفقوداً أو أقل دقة.
 
-## الـ controllers والـ services
-- التحقق المباشر (`$request->validate()` و`Validator::make()`) لا يظهر.
-- الاستدعاءات على المستخدم المصادَق لا تعطي رابطاً.
-- استعلامات العلاقات لا تُتبع.
-- الـ service عقدة واحدة للصنف. الشجرة والتتبّع يفلترون حسب الدالة، والرسم لا يفعل.
-- الـ route إلى دالة غير موجودة لا يعطي تحذيراً.
-- controllers الحزم لا تُحلل، ومنها أفعال التطبيق المربوطة بـ Fortify.
-- الـ listeners لا تُستخرج.
+:::note
+النص الأصلي بالإنجليزية.
+:::
 
-## الـ models والـ migrations
-- أسماء الجداول من متغيرات أو config تُتخطى دون تحذير.
-- أعمدة `morphs()` بلا رابط مفتاح أجنبي.
+<div dir="ltr" lang="en">
 
-## الواجهة
-- أفعال Livewire لا تُربط بالمكوّنات.
-- روابط مثل `?sort=top` بلا رابط.
-- النماذج بلا `action` التي ترسلها JavaScript بلا رابط.
-- المسار `/posts/1` المكتوب لا يطابق `/posts/{post}`.
-- المكوّنات المسجلة بـ `Blade::component()` أو خارج `App\View\Components` لا تُتبع.
+Gaps found by running `mapit:scan` on real apps. The examples are illustrative. None of them crashes the scan or
+produces a wrong edge; each one means a link is missing or less precise than it could
+be. They are deferred to P12 (real-app hardening) or v0.2 (new features).
 
-## المخرجات
-- ملف `index.html` يحوي المسار الكامل لمشروعك.
+## Controllers and services
+
+| # | Issue | Example | Target |
+|---|---|---|---|
+| C1 | Inline validation is not a node: `$request->validate([...])` and `Validator::make(...)` give no `validated_by` edge and no field list. | `$request->validate([...])` in `store()` | v0.2 |
+| C2 | Calls on the authenticated user are untyped: `auth()->user()->x()`, `$request->user()->update()` give no edge, even when `x` is a model write. | `auth()->user()->update([...])` | P12 |
+| C3 | Relation queries are not followed: `$user->notifications()->delete()`, `->update()` give no `writes` / `reads` (already noted in ADR 0007). | `$user->notifications()->delete()` | P12 |
+| C4 | Service nodes are per class, not per method. A controller that calls one method of a service shows every edge the service has from any followed method, so a route can appear to reach an event that only another method dispatches. The edge meta (`method`) and evidence lines are correct; the viewer needs to filter by method. | `OrderController@store` → `OrderService` | P12 (viewer) |
+| C5 | A route to a method the controller does not declare gives a `controller_action` node with no file and no warning. Useful as a dead-route finding. | A route to `OrderController@export`, which is not declared | P12 |
+| C6 | Package controllers (Fortify, Passkeys, Sanctum) are nodes with no body analysis, and the app's own Fortify actions (`app/Actions/Fortify/*`) are not linked to their routes (they are bound through `Fortify::createUsersUsing(...)`). | `POST /register` → `RegisteredUserController@store` stops there | v0.2 |
+| C8 | String and wildcard events (`Event::listen('order.*', …)`) and `Event::subscribe()` give no `listens` edge. | — | v0.2 |
+| C9 | A scheduled command's `handle()` is not analysed, and a mailable's view is not linked. | — | v0.2 |
+
+## Migrations and models
+
+| # | Issue | Example | Target |
+|---|---|---|---|
+| M1 | Table names built from variables or config are skipped (no node, no warning). | `Schema::create($tableNames['roles'], …)` | P12 (warn), v0.2 (Spatie config) |
+| M2 | `morphs()` / `nullableMorphs()` give columns but no `references` edge (the target depends on the row). | `likes.likeable` | v0.2 (`inferred` edges from `morphMany` / `morphTo` on models) |
+
+## UI layer
+
+| # | Issue | Example | Target |
+|---|---|---|---|
+| U2 | Livewire is not linked: `wire:click` / `wire:submit` are elements with no edge to the component method, and `<livewire:…>` / `@livewire` do not include the component view. | `wire:click="save"` | Livewire adapter |
+| U5 | A query-only link (`?sort=top`) points at the current page but gets no edge. | `<a href="?sort=top">` | P12 |
+| U6 | A form with no `action` that JavaScript submits has no edge. | `<form method="POST">` sent by JavaScript | v0.2 |
+| U3 | A literal path with a filled-in parameter does not match its route: `/posts/1` stays an unresolved placeholder instead of linking to `/posts/{post}`. | `<a href="/posts/1">` | P12 |
+| U4 | Components registered with `Blade::component()`, or living outside `App\View\Components`, are not followed. | — | P12 |
+
+## Permissions
+
+| # | Issue | Example | Target |
+|---|---|---|---|
+| P1 | `Gate::define` abilities, `#[UsePolicy]` and `guessPolicyNamesUsing()` are not read. | `Gate::define('admin', …)` | v0.2 |
+| P2 | `$user->hasRole()` and other checks written in PHP or `@if` give no rule, so "View as" does not dim what they hide. | `@if(auth()->user()->hasRole('admin'))` | v0.2 |
+| P3 | Middleware aliases registered by a package provider have no class; `role` is then only `inferred`. | — | v0.2 |
+| P4 | Roles set with `RoleMiddleware::using()`, in controller `middleware()` methods in static scans, or removed with `withoutMiddleware()` from inside a group are not followed. | — | P12 |
+
+## Viewer and output
+
+| # | Issue | Example | Target |
+|---|---|---|---|
+| V1 | `index.html` contains the app's absolute path, for the "open in editor" links (ADR 0013). A future "shareable report" mode must strip it, and review source snippets and other app details, before a file is meant to leave the machine. | any `index.html` | v0.2 (shareable report) |
+
+</div>
+
+---
+
+مولَّدة من mapit: `docs/known-issues.md`. لا تعدّل هذه الصفحة.

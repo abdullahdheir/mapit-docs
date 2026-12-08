@@ -7,7 +7,10 @@ description: "Work on Mapit."
 composer install
 composer test
 composer format
+composer docs:reference
 ```
+
+Run `composer docs:reference` after changing a node type, an edge type or a command option: this site is generated from those files.
 
 - For a new extractor, write the fixture app and a failing test first.
 - Every edge needs evidence and a confidence.

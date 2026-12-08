@@ -1,6 +1,6 @@
 ---
-title: "Come back to a project after months"
-description: "Rebuild your mental model quickly."
+title: "Come back after months"
+description: "Find your way around a project again."
 ---
 
 1. Scan again, so the map matches today's code.

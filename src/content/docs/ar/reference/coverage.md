@@ -1,30 +1,29 @@
 ---
 title: "أنماط Laravel المدعومة"
-description: "جدول التغطية."
+description: "ما يقرؤه الفحص وما يفوته."
 ---
 
-✅ مدعوم · ◐ جزئي · ❌ غير مدعوم بعد
-
-| المجال | النمط | |
-|---|---|:-:|
-| Routes | المجموعات والـ resources والـ singletons و `view`, `redirect`, الـ closures | ✅ |
-| Routes | routes الحزم (وضع runtime، دون تحليل داخلها) | ◐ |
-| Controllers | الـ services المحقونة والـ invokable حتى 3 مستويات | ✅ |
-| Controllers | استدعاءات الـ interface (تظهر ولا تُتبع) | ◐ |
-| Controllers | `auth()->user()->…` | ❌ |
-| Validation | قواعد FormRequest و `authorize()` | ✅ |
-| Validation | `$request->validate()`, `Validator::make()` | ❌ |
-| Eloquent | القراءة والكتابة والعلاقات | ✅ |
-| Eloquent | استعلامات العلاقات مثل `$user->posts()->create()` | ❌ |
-| Database | الـ migrations والمفاتيح الأجنبية | ✅ |
-| Database | أسماء جداول من متغيرات أو config؛ وروابط `morphs()` | ❌ |
-| Blade | الروابط والنماذج والأزرار و `@include`, `@extends`, `<x-…>`, `@can`, `@auth` | ✅ |
-| Blade | شرط ثلاثي في `href` / `action` (كـ `inferred`) | ✅ |
-| Blade | نماذج ترسلها JavaScript وروابط `?query`-only | ❌ |
-| Livewire | تُسرد الأفعال دون ربطها بالمكوّن | ◐ |
-| Events | إطلاق الـ events والـ jobs | ✅ |
-| Events | الـ listeners وما يجري داخل الـ jobs | ❌ |
-| Authorization | الـ policies بالتسجيل أو التسمية | ✅ |
-| Authorization | `Gate::define` | ❌ |
-| HTTP | الاتصالات الخارجية بعنوان مكتوب أو من الإعدادات | ✅ |
-| Frontend | صفحات Vue و React و Inertia | ❌ |
+| المجال | النمط | مدعوم |
+|---|---|---|
+| Routes | المجموعات والـ resources والـ singletons و`view` و`redirect` والـ closures | نعم |
+| Routes | routes الحزم (وضع runtime، دون تحليل داخلها) | جزئياً |
+| Controllers | الـ services المحقونة والـ invokable حتى 3 مستويات | نعم |
+| Controllers | استدعاءات الـ interface (تظهر ولا تُتبع) | جزئياً |
+| Controllers | `auth()->user()->…` | لا |
+| Validation | قواعد FormRequest و`authorize()` | نعم |
+| Validation | `$request->validate()` و`Validator::make()` | لا |
+| Eloquent | القراءة والكتابة والعلاقات | نعم |
+| Eloquent | استعلامات العلاقات مثل `$user->posts()->create()` | لا |
+| Database | الـ migrations والمفاتيح الأجنبية | نعم |
+| Database | أسماء جداول من متغيرات أو config، وروابط `morphs()` | لا |
+| Blade | الروابط والنماذج والأزرار و`@include` و`@extends` و`<x-…>` و`@can` و`@auth` وتوجيهات الأدوار من Spatie | نعم |
+| Blade | شرط ثلاثي في `href` / `action` (كـ `inferred`) | نعم |
+| Blade | نماذج ترسلها JavaScript، وروابط `?query` فقط | لا |
+| Livewire | تُسرد الأفعال دون ربطها بالمكوّن | جزئياً |
+| Background | الـ events والـ listeners والـ jobs والإشعارات والـ mailables والمهام المجدولة | نعم |
+| Background | events بنصوص أو wildcard، و`Event::subscribe()` | لا |
+| Background | داخل `handle()` لأمر مجدول، وview الخاص بالـ mailable | لا |
+| Authorization | الـ policies بالتسجيل أو التسمية | نعم |
+| Authorization | `Gate::define` | لا |
+| HTTP | الاتصالات الخارجية بعنوان مكتوب أو من الإعدادات | نعم |
+| Frontend | صفحات Vue و React و Inertia | لا |

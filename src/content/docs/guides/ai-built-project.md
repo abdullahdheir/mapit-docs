@@ -1,5 +1,5 @@
 ---
-title: "Understand a project the AI built for you"
+title: "Understand an AI-built project"
 description: "Check what generated code actually wires together."
 ---
 
