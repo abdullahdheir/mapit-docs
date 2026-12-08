@@ -1,5 +1,5 @@
 {
-  "source": "مولَّدة من mapit `{ref}`: {files}. لا تعدّل هذه الصفحة.",
+  "source": "مولَّدة من mapit: {files}. لا تعدّل هذه الصفحة.",
   "english": "النص الأصلي بالإنجليزية.",
   "cli": { "title": "أوامر CLI", "description": "الأمر mapit:scan وخياراته.", "option": "الخيار", "effect": "الأثر", "value": "VALUE" },
   "types": {

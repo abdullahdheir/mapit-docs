@@ -9,8 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync": "node scripts/sync-mapit.mjs",
-    "predev": "npm run sync",
-    "prebuild": "npm run sync && npm run check:contrast",
+    "prebuild": "npm run check:contrast",
     "check:contrast": "node scripts/contrast.mjs"
   },
   "dependencies": {

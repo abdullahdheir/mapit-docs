@@ -6,20 +6,19 @@ Astro Starlight, styled by `brand/` (read `brand/BRAND.md` before writing).
 npm install
 ```
 
-The reference, accuracy and changelog pages are generated from the `mapit` package before
-`dev` and `build`. Choose the source with an environment variable:
-
-| Variable | Source |
-|---|---|
-| none | The latest `mapit` release |
-| `MAPIT_REF` | A tag or branch, such as `main` |
-| `MAPIT_LOCAL` | A local checkout, such as `../mapit` |
-
-`GITHUB_TOKEN` with read access to `mapit` is needed while that repository is private.
-
 ```bash
 npm run dev
 ```
+
+The CLI, graph schema, node and edge types, accuracy, known issues and changelog pages are
+generated from the `mapit` package and committed. Do not edit them. After a `mapit` release,
+refresh them from an up-to-date checkout and commit the result:
+
+```bash
+npm run sync -- ../mapit
+```
+
+The build reads nothing from `mapit`, so it needs no token or environment variables.
 
 `npm run check:contrast` checks every colour pairing against `brand/tokens.json`; the build runs it too.
 

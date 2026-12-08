@@ -1,5 +1,5 @@
 {
-  "source": "Generated from mapit `{ref}`: {files}. Do not edit this page.",
+  "source": "Generated from mapit: {files}. Do not edit this page.",
   "cli": { "title": "CLI", "description": "The mapit:scan command and its options.", "option": "Option", "effect": "Effect", "value": "VALUE" },
   "types": {
     "title": "Node and edge types",

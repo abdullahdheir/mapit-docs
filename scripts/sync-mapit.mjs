@@ -1,40 +1,17 @@
-// Writes the generated pages from the mapit package, so they cannot drift from the code.
-// Source, in order: MAPIT_LOCAL (a checkout), MAPIT_REF (tag or branch), the latest release.
-// GITHUB_TOKEN (read access to mapit) is needed while that repository is private.
+// Writes the generated pages from a checkout of the mapit package. The pages are committed:
+// the hosted build never reads mapit, so it needs no token or variables.
+// Usage: npm run sync -- <path to mapit>   (default: ../mapit)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPO = 'abdullahdheir/mapit';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { MAPIT_LOCAL: local, MAPIT_REF, GITHUB_TOKEN: token } = process.env;
-const auth = token ? { Authorization: `Bearer ${token}` } : {};
+const mapit = path.resolve(process.argv[2] ?? path.join(root, '..', 'mapit'));
 
-const fail = (message) => {
-  console.error(`sync-mapit: ${message}`);
+const read = (file) => readFile(path.join(mapit, file), 'utf8').catch(() => {
+  console.error(`sync-mapit: cannot read ${file} in ${mapit}. Run: npm run sync -- <path to mapit>`);
   process.exit(1);
-};
-
-async function resolveRef() {
-  if (local) return 'local checkout';
-  if (MAPIT_REF) return MAPIT_REF;
-  const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: auth });
-  if (response.status === 404) {
-    fail(`no release of ${REPO} is visible. Set MAPIT_REF=main to build from main, and GITHUB_TOKEN if the repository is private.`);
-  }
-  if (!response.ok) fail(`GitHub answered ${response.status} when asked for the latest release.`);
-  return (await response.json()).tag_name;
-}
-
-const ref = await resolveRef();
-
-async function read(file) {
-  if (local) return readFile(path.resolve(local, file), 'utf8');
-  const url = `https://raw.githubusercontent.com/${REPO}/${encodeURI(ref)}/${file}`;
-  const response = await fetch(url, { headers: auth });
-  if (!response.ok) fail(`${response.status} for ${url}. Does ${ref} contain this file, and can GITHUB_TOKEN read it?`);
-  return response.text();
-}
+});
 
 const json = async (name) => JSON.parse(await read(`docs/reference/${name}.json`));
 const [nodes, edges, confidence, cli, schema, accuracy, issues, changelog] = await Promise.all([
@@ -106,10 +83,10 @@ for (const locale of ['en', 'ar']) {
   for (const page of pages(t, locale)) {
     const file = path.join(root, 'src', 'content', 'docs', ...(locale === 'ar' ? ['ar'] : []), ...`${page.slug}.md`.split('/'));
     const front = `---\ntitle: ${JSON.stringify(page.text.title)}\ndescription: ${JSON.stringify(page.text.description)}\neditUrl: false\n---\n`;
-    const source = fill(t.source, { ref, files: list(page.files) });
+    const source = fill(t.source, { files: list(page.files) });
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, `${front}\n${page.content.trim()}\n\n---\n\n${source}\n`);
   }
 }
 
-console.log(`sync-mapit: wrote the generated pages from ${ref}`);
+console.log(`sync-mapit: wrote the generated pages from ${mapit}`);
