@@ -23,7 +23,8 @@ import { Image } from 'astro:assets';
 ## Tree
 
 On the left. It starts at pages and goes down: element → route → controller action →
-services → models → tables. Routes that no page leads to are grouped separately.
+services → models → tables. **Pages** lists the screens. Layouts and components are kept apart,
+in a closed **Layouts & components** group, and routes that no page leads to are grouped separately.
 The number beside a row counts what is reachable below it, and **↻ already shown** marks
 a node the tree reached before, so a loop does not repeat.
 
@@ -32,10 +33,11 @@ a node the tree reached before, so a loop does not repeat.
 In the middle: the neighborhood of the selected node, depth 1 to 4. Colors are node
 types and dashed edges are `inferred`. Middleware shows as `[auth]`-style tags unless
 you select a middleware. A node with more than 40 direct neighbors is shown as a
-searchable list, with **Draw anyway**.
+searchable list, with **Draw all N anyway** (crowded, and it may be slow).
 
-A shared layout or component touches many pages, so its neighborhood is large. Lower the
-depth, or use **Trace** to follow one path.
+A layout or component shared by three or more pages is drawn once, with a `shared by N pages`
+badge, and is not opened around other nodes: select it to list its pages. Lower the depth,
+or use **Trace** to follow one path. A note under the graph says when shared nodes were not opened.
 
 ## Trace
 
@@ -71,21 +73,27 @@ Two cases keep their source:
 ## Detail panel
 
 On the right: type, `file:line`, evidence snippets, validation rules, columns,
-middleware, and incoming and outgoing links. The **Evidence** block shows the file, line and
-code that produced each link, and which extractor read it.
+middleware, and **Links out** and **Links in**. Each link reads as a phrase, such as
+*handled by*, *stored in* or *policy for*; hover it for the technical edge type. A middleware lists
+the routes it **Protects** in a closed section.
+
+The **Evidence** block shows the file, line and code that produced each link, and which
+extractor read it. **Details** lists what Mapit knows about the node under plain names (*Front end*,
+*Shown when*). Internal fields and the raw node id sit under **Advanced** and **Technical id**.
 
 ## Search and filters
 
 Search matches labels, translation keys, route names, URIs and class names. Use the arrow
 keys and **Enter** to pick a result, **Escape** to close the list. The chips hide node types.
-**Certain only** removes every inferred link. **View as** dims what a role cannot reach: see [View as role](/guides/view-as-role/).
+**Certain only** removes every inferred link. **View as (estimate)** dims what a role cannot reach and says how many nodes it dimmed: see [View as role](/guides/view-as-role/).
 **Theme** switches between light and dark and is remembered in your browser.
 
 ## Unresolved
 
 The **N unresolved** badge at the top lists what Mapit found in your code but could not
-connect, such as `route('name')` with no matching route. A name built at run time, like
-`` route(`a.${name}`) ``, cannot be read from code and is listed here. See [Broken links](/guides/broken-links/).
+connect, one sentence each: `route('name')` has no route with this name, a view was not
+found, or no route uses an action. Each entry links the places that use it in your editor. A name
+built at run time, like `` route(`a.${name}`) ``, cannot be read from code and is listed as such. See [Broken links](/guides/broken-links/).
 
 ## Share a spot
 
@@ -102,6 +110,6 @@ same node later, in the same file.
 |---|---|
 | What happens when I press this button? | Select it, then **Trace** |
 | What calls this method or reads this table? | Select it and read the incoming links |
-| Which role can reach this page? | Change **View as** and watch what dims |
+| Which role can reach this page? | Change **View as (estimate)** and watch what dims |
 | Where is the code? | Click the `file:line` link |
 | Which links are guesses? | Turn on **Certain only** and compare |
