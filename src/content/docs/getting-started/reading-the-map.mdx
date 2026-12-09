@@ -1,6 +1,6 @@
 ---
 title: "Reading the map"
-description: "Tree, graph, trace and detail panel."
+description: "Tree, graph, trace, labels and detail panel."
 ---
 
 import viewer from '../../../assets/viewer.png';
@@ -9,13 +9,23 @@ import { Image } from 'astro:assets';
 
 <Image src={viewer} alt="The viewer with a page expanded in the tree" />
 
-[Open the live demo](/demo/index.html) to follow along.
+[Open the live demo](/demo/index.html) to follow along. For your own app, run
+`php artisan mapit:scan --open`, or open `storage/mapit/index.html` after a scan
+([first scan](/getting-started/first-scan/)). The file works offline and needs no server.
+
+## A first walk
+
+1. Open a page in the **tree** on the left.
+2. Select one of its buttons or forms.
+3. Press **Trace** to see what it triggers, step by step, down to the table.
+4. Click a `file:line` in the detail panel to open that line in your editor ([editor links](/getting-started/editor-links/)).
 
 ## Tree
 
 On the left. It starts at pages and goes down: element → route → controller action →
 services → models → tables. Routes that no page leads to are grouped separately.
-The number beside a row counts what is reachable below it.
+The number beside a row counts what is reachable below it, and **↻ already shown** marks
+a node the tree reached before, so a loop does not repeat.
 
 ## Graph
 
@@ -24,21 +34,74 @@ types and dashed edges are `inferred`. Middleware shows as `[auth]`-style tags u
 you select a middleware. A node with more than 40 direct neighbors is shown as a
 searchable list, with **Draw anyway**.
 
+A shared layout or component touches many pages, so its neighborhood is large. Lower the
+depth, or use **Trace** to follow one path.
+
 ## Trace
 
-Select a page, element, route or action and press **Trace** to get the chain as steps.
+**Trace** follows what the selected node triggers, in order: element → route → controller
+action → form request → service → model → table. It answers "what happens when I press this?"
+
+Select a page, element, route or action first. For any other node the button is off, and
+its tooltip says why. The result is a list of steps, each indented under the step that
+reaches it, with the chain drawn in the graph. **Close trace** returns to the neighborhood.
 
 <Image src={trace} alt="A traced chain from Confirm order to the orders table" />
 
 Trace follows method by method: reaching `OrderService::create` does not pull in what
 other methods of that class do. Redirect targets and rendered views are listed but not followed.
+A step marked `(inferred)` rests on a guess, such as a route matched by name.
+
+## Labels
+
+An element is labeled with its visible text. When that text is a translation key, such as
+`$t('account.invoice')` or `__('admin.queue.inspect')`, Mapit reads your language files and
+shows the text, **Invoice**. Hover the label to see the key; search finds it by key too.
+
+Mapit reads `lang/` and `resources/lang/` (`{locale}.json`, `{locale}/{file}.php`) and the
+JSON locale files in `locales`, `lang`, `i18n` or `translations` folders under `resources/js`.
+It prefers your app's default locale, then English, then any other.
+
+Two cases keep their source:
+
+- A key with no text in those files stays as written.
+- Text built in code, such as `{{ $label }}`, is named by its kind and place:
+  `button (text built in code) · Page.vue:37`. Hover it for the expression.
 
 ## Detail panel
 
 On the right: type, `file:line`, evidence snippets, validation rules, columns,
-middleware, and incoming and outgoing links.
+middleware, and incoming and outgoing links. The **Evidence** block shows the file, line and
+code that produced each link, and which extractor read it.
 
 ## Search and filters
 
-Search matches labels, route names, URIs and class names. The chips hide node types.
+Search matches labels, translation keys, route names, URIs and class names. Use the arrow
+keys and **Enter** to pick a result, **Escape** to close the list. The chips hide node types.
 **Certain only** removes every inferred link. **View as** dims what a role cannot reach: see [View as role](/guides/view-as-role/).
+**Theme** switches between light and dark and is remembered in your browser.
+
+## Unresolved
+
+The **N unresolved** badge at the top lists what Mapit found in your code but could not
+connect, such as `route('name')` with no matching route. A name built at run time, like
+`` route(`a.${name}`) ``, cannot be read from code and is listed here. See [Broken links](/guides/broken-links/).
+
+## Share a spot
+
+The address of the page changes to `#node=…` when you select a node. Copy it to reopen the
+same node later, in the same file.
+
+:::caution
+`index.html` contains your class names, paths and source snippets. Do not publish it.
+:::
+
+## Questions the viewer answers
+
+| You ask | Do this |
+|---|---|
+| What happens when I press this button? | Select it, then **Trace** |
+| What calls this method or reads this table? | Select it and read the incoming links |
+| Which role can reach this page? | Change **View as** and watch what dims |
+| Where is the code? | Click the `file:line` link |
+| Which links are guesses? | Turn on **Certain only** and compare |
