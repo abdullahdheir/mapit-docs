@@ -14,18 +14,7 @@ description: "إضافة Mapit إلى مشروع Laravel."
 composer require --dev mapithq/laravel
 ```
 
-:::caution[لم تُنشر بعد]
-الحزمة ليست على Packagist ومستودعها خاص، لذلك لا يعمل الأمر أعلاه قبل أن تخبر Composer بمكانها.
-:::
-
-إن كانت لديك صلاحية على المستودع:
-
-```bash
-composer config repositories.mapit vcs https://github.com/mapithq/laravel
-composer require --dev mapithq/laravel:dev-main
-```
-
-من نسخة محلية:
+لتجربة تعديلات لم تُصدر بعد، من نسخة محلية:
 
 ```bash
 composer config repositories.mapit path ../mapit

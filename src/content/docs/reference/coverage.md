@@ -26,4 +26,7 @@ description: "What a scan reads, and what it misses."
 | Authorization | Policies by registration or naming | Yes |
 | Authorization | `Gate::define` | No |
 | HTTP | Outgoing calls with a literal or configured host | Yes |
-| Frontend | Vue, React, Inertia pages | No |
+| Inertia | Vue pages, links and forms; Ziggy and Wayfinder routes | Yes |
+| Inertia | React and Svelte pages | Experimental (tested on fixtures only) |
+| Filament | Panels, resources, pages and actions (3 and newer) | Yes |
+| Frontend | `fetch` or Axios calls outside Inertia | No |

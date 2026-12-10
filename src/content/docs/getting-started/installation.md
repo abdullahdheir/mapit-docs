@@ -14,19 +14,7 @@ description: "Add Mapit to a Laravel project."
 composer require --dev mapithq/laravel
 ```
 
-:::caution[Not published yet]
-The package is not on Packagist and its repository is private, so the command above
-only works after Composer knows where to find it.
-:::
-
-With access to the repository:
-
-```bash
-composer config repositories.mapit vcs https://github.com/mapithq/laravel
-composer require --dev mapithq/laravel:dev-main
-```
-
-From a local clone:
+To try changes that are not released yet, from a local clone:
 
 ```bash
 composer config repositories.mapit path ../mapit

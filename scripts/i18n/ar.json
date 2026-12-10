@@ -36,6 +36,12 @@
     "Print the stats as JSON instead of tables": "يطبع الإحصاءات بصيغة JSON بدل الجداول",
     "Where to write the graph (default: storage/mapit/graph.json); index.html goes next to it": "مكان كتابة الرسم (الافتراضي `storage/mapit/graph.json`)، ويُكتب `index.html` بجانبه",
     "Open the viewer in the browser after scanning": "يفتح العارض في المتصفح بعد انتهاء الفحص",
-    "Statically analyze this Laravel app and build its living map": "يحلل تطبيق Laravel تحليلاً ثابتاً ويبني خريطته الحيّة"
+    "Statically analyze this Laravel app and build its living map": "يحلل تطبيق Laravel تحليلاً ثابتاً ويبني خريطته الحيّة",
+    "Find broken links, unprotected routes, dead code and schema gaps in this Laravel app": "يجد الروابط المكسورة والمسارات غير المحمية والكود الميت وثغرات قاعدة البيانات في تطبيق Laravel",
+    "Print the problems as JSON": "يطبع المشاكل بصيغة JSON",
+    "Lowest severity to list: high, medium or low (the exit code always counts high ones)": "أدنى درجة خطورة تُعرض: high أو medium أو low (رمز الخروج يحتسب دائماً مشاكل high)",
+    "List the pages, buttons and routes that depend on a class, table, route or file": "يسرد الصفحات والأزرار والمسارات التي تعتمد على class أو جدول أو مسار أو ملف",
+    "Print the result as JSON": "يطبع النتيجة بصيغة JSON",
+    "Follow only links that are explicit in the code": "يتتبع الروابط الصريحة في الكود فقط"
   }
 }

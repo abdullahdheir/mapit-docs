@@ -18,6 +18,32 @@ php artisan mapit:scan [--json] [--output=VALUE] [--open]
 | `--output=VALUE` | Where to write the graph (default: storage/mapit/graph.json); index.html goes next to it |
 | `--open` | Open the viewer in the browser after scanning |
 
+## mapit:doctor
+
+Find broken links, unprotected routes, dead code and schema gaps in this Laravel app
+
+```bash
+php artisan mapit:doctor [--json] [--severity=VALUE]
+```
+
+| Option | Effect |
+| --- | --- |
+| `--json` | Print the problems as JSON |
+| `--severity=VALUE` | Lowest severity to list: high, medium or low (the exit code always counts high ones) |
+
+## mapit:impact
+
+List the pages, buttons and routes that depend on a class, table, route or file
+
+```bash
+php artisan mapit:impact [--json] [--certain]
+```
+
+| Option | Effect |
+| --- | --- |
+| `--json` | Print the result as JSON |
+| `--certain` | Follow only links that are explicit in the code |
+
 ---
 
 Generated from mapit: `src/Commands/ScanCommand.php`. Do not edit this page.
