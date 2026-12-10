@@ -26,4 +26,7 @@ description: "ما يقرؤه الفحص وما يفوته."
 | Authorization | الـ policies بالتسجيل أو التسمية | نعم |
 | Authorization | `Gate::define` | لا |
 | HTTP | الاتصالات الخارجية بعنوان مكتوب أو من الإعدادات | نعم |
-| Frontend | صفحات Vue و React و Inertia | لا |
+| Inertia | صفحات Vue وروابطها ونماذجها، ومسارات Ziggy وWayfinder | نعم |
+| Inertia | صفحات React وSvelte | تجريبي (مُختبَر على fixtures فقط) |
+| Filament | الـ panels والـ resources والصفحات والـ actions (الإصدار 3 فما بعد) | نعم |
+| Frontend | استدعاءات `fetch` أو Axios خارج Inertia | لا |
