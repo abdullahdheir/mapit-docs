@@ -26,6 +26,8 @@ editUrl: false
 | `policy` | `policy:` | نعم |
 | `middleware` | `middleware:` | لا |
 | `external_api` | `external_api:` | لا |
+| `panel` | `panel:` | لا |
+| `resource` | `resource:` | نعم |
 
 ## أنواع الروابط
 
@@ -53,6 +55,9 @@ editUrl: false
 | `schedules` | `scheduler` | `job`, `command` |
 | `governs` | `policy` | `model` |
 | `requests_external` | `controller_action`, `service`, `listener`, `job` | `external_api` |
+| `registers` | `panel`, `resource` | `resource`, `page` |
+| `manages` | `resource` | `model` |
+| `triggers` | `ui_element` | `controller_action` |
 
 ---
 

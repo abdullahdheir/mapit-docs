@@ -26,6 +26,8 @@ editUrl: false
 | `policy` | `policy:` | Yes |
 | `middleware` | `middleware:` | No |
 | `external_api` | `external_api:` | No |
+| `panel` | `panel:` | No |
+| `resource` | `resource:` | Yes |
 
 ## Edge types
 
@@ -53,6 +55,9 @@ The schema allows these pairs. A type in this list can exist before any extracto
 | `schedules` | `scheduler` | `job`, `command` |
 | `governs` | `policy` | `model` |
 | `requests_external` | `controller_action`, `service`, `listener`, `job` | `external_api` |
+| `registers` | `panel`, `resource` | `resource`, `page` |
+| `manages` | `resource` | `model` |
+| `triggers` | `ui_element` | `controller_action` |
 
 ---
 

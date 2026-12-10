@@ -72,6 +72,102 @@ expected items that were emitted; `—` means there was nothing to divide by.
 
 None.
 
+# Accuracy on the `inertia-vue` fixture
+
+The same scan, for the Vue 3 and Vue 2 client of Inertia, compared with
+EXPECTED.md. Only the Inertia layer is scored here: the
+`page` and `ui_element` nodes and the edges between them and to routes (`contains`, `includes`,
+`navigates_to`, `submits_to`, `authorized_by`). Every file was read by the PHP scanner
+(`meta.scan = php`); on the
+Node parser see ADR 0026.
+
+## Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `authorized_by` | 1 | 1 | 1 | 0 | 0 | 1 | 100.0% | 100.0% |
+| `contains` | 25 | 25 | 25 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `includes` | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `navigates_to` | 15 | 15 | 15 | 0 | 0 | 1 | 100.0% | 100.0% |
+| `submits_to` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 53 | 53 | 53 | 0 | 0 | 2 | 100.0% | 100.0% |
+
+## Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 12 | 12 | 12 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `ui_element` | 25 | 25 | 25 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 37 | 37 | 37 | 0 | 0 | 0 | 100.0% | 100.0% |
+
+## Wrong edges
+
+None.
+
+# Accuracy on the `inertia-react` fixture
+
+The same scan, for the React client of Inertia, compared with
+EXPECTED.md. Only the Inertia layer is scored here: the
+`page` and `ui_element` nodes and the edges between them and to routes (`contains`, `includes`,
+`navigates_to`, `submits_to`, `authorized_by`). Every file was read by the PHP scanner
+(`meta.scan = php`); on the
+Node parser see ADR 0026.
+
+## Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `authorized_by` | 1 | 1 | 1 | 0 | 0 | 1 | 100.0% | 100.0% |
+| `contains` | 21 | 21 | 21 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `includes` | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `navigates_to` | 14 | 14 | 14 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
+| **Total** | 47 | 47 | 47 | 0 | 0 | 4 | 100.0% | 100.0% |
+
+## Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `ui_element` | 21 | 21 | 21 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 30 | 30 | 30 | 0 | 0 | 0 | 100.0% | 100.0% |
+
+## Wrong edges
+
+None.
+
+# Accuracy on the `inertia-svelte` fixture
+
+The same scan, for the Svelte 4 and 5 client of Inertia, compared with
+EXPECTED.md. Only the Inertia layer is scored here: the
+`page` and `ui_element` nodes and the edges between them and to routes (`contains`, `includes`,
+`navigates_to`, `submits_to`, `authorized_by`). Every file was read by the PHP scanner
+(`meta.scan = php`); on the
+Node parser see ADR 0026.
+
+## Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `authorized_by` | 1 | 1 | 1 | 0 | 0 | 1 | 100.0% | 100.0% |
+| `contains` | 22 | 22 | 22 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `includes` | 3 | 3 | 3 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `navigates_to` | 15 | 15 | 15 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
+| **Total** | 49 | 49 | 49 | 0 | 0 | 4 | 100.0% | 100.0% |
+
+## Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `ui_element` | 22 | 22 | 22 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 31 | 31 | 31 | 0 | 0 | 0 | 100.0% | 100.0% |
+
+## Wrong edges
+
+None.
+
 ---
 
 Generated from mapit: `docs/accuracy.md`. Do not edit this page.
